@@ -11,6 +11,7 @@ export default function NavLink({href, label}: Props) {
       className="
         font-alegreya
         text-(--main-text-color)
+        hover:text-(--highlight-text-color)
       "
       href={href} 
     >

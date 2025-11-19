@@ -8,7 +8,7 @@ export default function Nav() {
       "
     >
       <NavLink href="/reviews" label="Reviews" />
-      <NavLink href="/about" label="About" />
+      <NavLink href="/" label="About" />
       <NavLink href="/contact" label="Contact" />
     </nav>
   );
