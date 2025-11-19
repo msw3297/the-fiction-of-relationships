@@ -11,6 +11,7 @@ export default function Header() {
       h-15 md:h-13 w-full
       border-b-3 border-black/10
       flex justify-center
+      shadow-sm
       "
     >
       <div className="
