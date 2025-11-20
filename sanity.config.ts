@@ -6,7 +6,7 @@ const config = defineConfig({
   projectId: "j84xlxkl",
   dataset: "production",
   title: "The Fiction Of Relationships",
-  apiVersion: "17-11-2025",
+  apiVersion: "2025-11-17",
   basePath: "/admin",
   plugins: [structureTool()],
   schema: {types: [reviewSchema]}

@@ -1,6 +1,8 @@
 import Subtitle from "@/components/subtitle";
+import { getReviews } from "../../../../sanity/sanityUtils";
 
-export default function Reviews() {
+export default async function Reviews() {
+  const reviews = await getReviews();
   return (
     <div>
       <Subtitle>Reviews</Subtitle>
