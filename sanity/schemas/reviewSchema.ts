@@ -17,20 +17,15 @@ const reviewSchema = {
       name: "slug",
       title: "Slug",
       type: "slug",
-      options: {source: "title"}
+      options: {
+        source: (doc: Record<string, any>) => `${doc.title || ""} ${doc.author || ""}`
+      }
     },
     {
       name: "image",
       title: "Image",
       type: "image",
       options: {hotspot: true},
-      fields: [
-        {
-          name: "alt",
-          title: "Alt",
-          type: "string"
-        } 
-      ]
     },
     {
       name: "content",
@@ -42,7 +37,7 @@ const reviewSchema = {
       name: "attribution",
       title: "Attribution",
       type: "string",
-    }
+    },
   ]
 }
 
