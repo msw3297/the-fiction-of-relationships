@@ -1,11 +1,13 @@
-import Subtitle from "@/components/subtitle";
+import ReviewsHeader from "@/components/reviews/reviewsHeader";
 import { getReviews } from "../../../../sanity/sanityUtils";
+import { Review } from "../../../../types/review";
+import ReviewCards from "@/components/reviews/reviewCards";
+import LargeDivider from "@/components/largeDivider";
 
 export default async function Reviews() {
-  const reviews = await getReviews();
+  const reviews: Review[] = await getReviews();
+  
   return (
-    <div>
-      <Subtitle>Reviews</Subtitle>
-    </div>
-  )
+    <ReviewCards reviews={reviews} />
+  );
 }

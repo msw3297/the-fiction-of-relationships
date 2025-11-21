@@ -29,3 +29,7 @@ export async function getReviews() {
     return [];
   }
 }
+
+export async function getReviewBySlug() {
+  
+}

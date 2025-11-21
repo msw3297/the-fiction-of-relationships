@@ -9,22 +9,26 @@ export default function RootLayout({
   return (
     <div
       className={`
+        min-h-screen
         ${arimo.variable} ${alegreya.variable} antialiased
-        flex flex-col min-h-screen
+        flex flex-col
         bg-(--secondary-bg-color)
       `}
     >
       <Header />
       <main className="
-        h-full w-[90%] max-w-[900px] mx-auto px-4
+        flex flex-1 flex-col items-center
+        w-[90%] max-w-[900px] mx-auto px-4
         bg-(--main-bg-color)
-        grow
         "
       >
         <div className="
-          max-w-[700px] mx-auto
-          pt-12
-          pb-12
+          w-full
+          max-w-[700px]
+          flex-1
+          flex flex-col
+          pt-[8%]
+          pb-[8%]
           "
         >
           {children}

@@ -4,12 +4,13 @@ type Props = {
 
 export default function Subtitle({children}: Props) {
   return (
-    <h2 className="
+    <h2 
+      className="
       font-arimo
-      text-3xl
+      text-xl
       text-(--main-text-color)
       "
-    >  
+    >
       {children}
     </h2>
   );
