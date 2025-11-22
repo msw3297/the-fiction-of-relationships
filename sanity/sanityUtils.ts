@@ -1,14 +1,8 @@
 import { createClient, groq } from "next-sanity";
+import {client} from "./sanityClient";
+import { Review } from "../types/review";
 
 export async function getReviews() {
-  const client = createClient({
-    projectId: "j84xlxkl",
-    dataset: "production",
-    apiVersion: "2025-11-17",
-    useCdn: false,
-    token: process.env.SANITY_READ_TOKEN
-  });
-
   try {
     const reviews = await client.fetch(
       groq`*[_type == "review"]{
@@ -30,6 +24,25 @@ export async function getReviews() {
   }
 }
 
-export async function getReviewBySlug() {
-  
+export async function getReviewBySlug(slug: string): Promise<Review | null> {
+  try {
+    const review: Review | null = await client.fetch<Review | null>(
+      groq`*[_type == "review" && slug.current == $slug][0]{
+        _id,
+        _createdAt,
+        title,
+        author,
+        "slug": slug.current,
+        "image": image.asset->url,
+        content,
+        attribution
+      }`,
+      {slug}
+    );
+
+    return review;
+  } catch (err) {
+    console.error("Sanity error fetching review by slug: ", err);
+    return null;
+  }
 }
