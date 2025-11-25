@@ -1,5 +1,5 @@
-import SmallDivider from "../smallDivider";
-import ReviewCardSkeleton from "./reviewCardSkeleton";
+import SmallDivider from "../ui/smallDivider";
+import ReviewCardSkeleton from "./reviewCard/reviewCardSkeleton";
 
 export default function ReviewCardsSkeleton() {
   return (

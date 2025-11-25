@@ -1,6 +1,6 @@
 import { Review } from "../../../types/review";
-import ReviewCard from "./reviewCard";
-import SmallDivider from "../smallDivider";
+import ReviewCard from "./reviewCard/reviewCard";
+import SmallDivider from "../ui/smallDivider";
 
 type Props = {
   reviews: Review[];

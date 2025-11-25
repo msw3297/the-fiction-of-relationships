@@ -1,5 +1,5 @@
-import BodyText from "@/components/bodyText";
-import Subtitle from "@/components/pageTitle";
+import BodyText from "@/components/ui/bodyText";
+import Subtitle from "@/components/ui/pageTitle";
 
 export default function Home() {
   return (

@@ -1,4 +1,4 @@
-import LargeDivider from "@/components/largeDivider";
+import LargeDivider from "@/components/ui/largeDivider";
 import ReviewCardsSkeleton from "@/components/reviews/reviewCardsSkeleton";
 import ReviewsHeader from "@/components/reviews/reviewsHeader";
 

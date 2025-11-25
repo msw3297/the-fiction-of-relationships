@@ -1,6 +1,6 @@
 import Filters from "./filters";
-import PageTitle from "../pageTitle";
-import BodyText from "../bodyText";
+import PageTitle from "../ui/pageTitle";
+import BodyText from "../ui/bodyText";
 
 export default function ReviewsHeader() {
   return (

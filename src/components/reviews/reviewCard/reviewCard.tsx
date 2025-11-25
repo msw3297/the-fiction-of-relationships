@@ -1,7 +1,6 @@
-import { Review } from "../../../types/review";
+import { Review } from "../../../../types/review";
 import Image from "next/image";
-import Subtitle from "../subtitle";
-import DetailsText from "../detailsText";
+import DetailsText from "../../ui/detailsText";
 import ReviewCardTitle from "./reviewCardTitle";
 import ReviewCardAuthor from "./reviewCardAuthor";
 import Link from "next/link";
