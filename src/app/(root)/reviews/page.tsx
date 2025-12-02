@@ -6,9 +6,9 @@ import LargeDivider from "@/components/ui/largeDivider";
 
 export default async function Reviews() {
   const reviews: Review[] = await getReviews();
-  
+
   return (
-    <div 
+    <div
       className="
         flex flex-1 flex-col gap-4
       "

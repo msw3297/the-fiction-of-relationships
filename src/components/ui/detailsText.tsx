@@ -2,13 +2,12 @@ type Props = {
   children: React.ReactNode;
 };
 
-export default function DetailsText({children}: Props) {
+export default function DetailsText({ children }: Props) {
   return (
-    <p 
+    <p
       className="
         font-alegreya
         text-(--highlight-text-color)
-        pt-4
       "
     >
       {children}

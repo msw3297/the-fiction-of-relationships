@@ -1,20 +1,24 @@
-import { Review } from "../../../../types/review";
+import { Review } from "../../../types/review";
 import Image from "next/image";
 import DetailsText from "../../ui/detailsText";
 import ReviewCardTitle from "./reviewCardTitle";
 import ReviewCardAuthor from "./reviewCardAuthor";
 import Link from "next/link";
+import {
+  createBookCoverAltString,
+  createReviewDateString,
+} from "../../../lib/reviewUtils";
 
 type Props = {
   reviewData: Review;
 };
 
-export default function ReviewCard({reviewData}: Props) {
-  const imageAlt = `Book cover for ${reviewData.title} by ${reviewData.author}`;
-  const dateString = new Date(reviewData._createdAt).toLocaleDateString();
+export default function ReviewCard({ reviewData }: Props) {
+  const imageAlt = createBookCoverAltString(reviewData);
+  const dateString = createReviewDateString(reviewData);
 
   return (
-    <Link 
+    <Link
       href={`/reviews/${reviewData.slug}`}
       className="
         h-40 w-full
@@ -37,7 +41,8 @@ export default function ReviewCard({reviewData}: Props) {
         className="object-cover rounded-sm border border-(--secondary-bg-color)"
       />
 
-      <div className="
+      <div
+        className="
         flex flex-col items-start
         "
       >

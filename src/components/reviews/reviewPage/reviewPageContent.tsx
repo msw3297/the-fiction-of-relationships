@@ -6,11 +6,8 @@ type Props = {
   review: Review;
 };
 
-export default function ReviewPageContent({review}: Props) {
+export default function ReviewPageContent({ review }: Props) {
   return (
-    <PortableText
-      value={review.content}
-      components={portableTextComponents}
-    />
+    <PortableText value={review.content} components={portableTextComponents} />
   );
 }

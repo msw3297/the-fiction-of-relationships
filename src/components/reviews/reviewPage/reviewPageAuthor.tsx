@@ -2,9 +2,10 @@ type Props = {
   children: React.ReactNode;
 };
 
-export default function ReviewPageAuthor({children}: Props) {
+export default function ReviewPageAuthor({ children }: Props) {
   return (
-    <h2 className="
+    <h2
+      className="
         font-arimo
         text-(--main-text-color)
         text-xl
@@ -12,5 +13,5 @@ export default function ReviewPageAuthor({children}: Props) {
     >
       {children}
     </h2>
-  )
+  );
 }

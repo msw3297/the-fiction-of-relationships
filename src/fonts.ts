@@ -10,4 +10,3 @@ export const alegreya = Alegreya({
   weight: "variable",
   variable: "--font-alegreya"
 });
-
