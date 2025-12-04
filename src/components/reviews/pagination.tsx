@@ -1,0 +1,31 @@
+"use client";
+
+import { usePathname, useSearchParams } from "next/navigation";
+import PaginationArrow from "./paginationArrow";
+
+export default function Pagination(props: { totalPages: number }) {
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const currentPage = Number(searchParams.get("page")) || 1;
+
+  const createPageURL = (pageNumber: number | string) => {
+    const params = new URLSearchParams(searchParams);
+    params.set("page", pageNumber.toString());
+    return `${pathname}?${params.toString()}`;
+  };
+
+  return (
+    <div className="flex flex-row gap-6 justify-center">
+      <PaginationArrow
+        href={createPageURL(currentPage - 1)}
+        isDisabled={currentPage <= 1}
+        direction="left"
+      />
+      <PaginationArrow
+        href={createPageURL(currentPage + 1)}
+        isDisabled={currentPage >= props.totalPages}
+        direction="right"
+      />
+    </div>
+  );
+}

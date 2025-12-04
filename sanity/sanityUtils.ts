@@ -2,6 +2,75 @@ import { groq } from "next-sanity";
 import { client } from "./sanityClient";
 import { Review } from "@/types/review";
 
+export async function fetchReviewsPages(query: string, itemsPerPage: number) {
+  try {
+    const totalCount = groq`
+      count(*[_type == "review" && (
+        title match $query ||
+        author match $query ||
+        content match $query
+      )])
+    `;
+
+    const searchParam = {
+      query: `*${query}`,
+    };
+
+    const count = await client.fetch<number, { query: string }>(
+      totalCount,
+      searchParam,
+    );
+
+    const totalPages = Math.ceil(count / itemsPerPage);
+    return totalPages;
+  } catch (err) {
+    console.error("Sanity fetch error: ", err);
+    return 0;
+  }
+}
+
+export async function getFilteredReviews(
+  query: string,
+  currentPage: number,
+  itemsPerPage: number,
+) {
+  const offset = (currentPage - 1) * itemsPerPage;
+
+  try {
+    const reviewsQuery = groq`
+      *[_type == "review" && (
+        title match $query ||
+        author match $query ||
+        content match $query
+      )]
+      | order(_createdAt desc)
+
+      [${offset}...${offset + itemsPerPage}] {
+        _id,
+        _createdAt,
+        title,
+        author,
+        "slug": slug.current,
+        "image": image.asset->url,
+        content,
+        attribution
+      }
+    `;
+
+    const searchParam = { query: `*${query}*` };
+
+    const reviews = await client.fetch<Review[], { query: string }>(
+      reviewsQuery,
+      searchParam,
+    );
+
+    return reviews;
+  } catch (err) {
+    console.error("Sanity fetch error: ", err);
+    return [];
+  }
+}
+
 export async function getRecentReviews(
   numberOfReviews: number,
 ): Promise<Review[]> {
