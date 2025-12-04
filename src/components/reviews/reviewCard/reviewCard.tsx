@@ -23,7 +23,7 @@ export default function ReviewCard({ reviewData }: Props) {
       className="
         h-40 w-full
         px-4
-        flex flex-row items-center gap-4
+        flex flex-row items-center gap-6
        bg-gray-50
        hover:bg-gray-200
         transition

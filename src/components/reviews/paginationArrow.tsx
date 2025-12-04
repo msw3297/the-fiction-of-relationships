@@ -7,7 +7,7 @@ export default function PaginationArrow(props: {
   isDisabled: boolean;
 }) {
   const classname = clsx(
-    "flex h-10 w-10 items-center justify-center rounded-md border",
+    "flex h-10 w-10 items-center justify-center rounded-md border text-(--main-text-color) shadow-xs",
     {
       "pointer-events-none text-gray-300": props.isDisabled,
       "hover:bg-gray-100": !props.isDisabled,

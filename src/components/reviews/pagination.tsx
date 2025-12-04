@@ -15,7 +15,7 @@ export default function Pagination(props: { totalPages: number }) {
   };
 
   return (
-    <div className="flex flex-row gap-6 justify-center">
+    <div className="flex flex-row gap-6 justify-between">
       <PaginationArrow
         href={createPageURL(currentPage - 1)}
         isDisabled={currentPage <= 1}

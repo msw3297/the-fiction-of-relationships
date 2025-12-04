@@ -6,7 +6,7 @@ export default function ReviewsHeader() {
     <div
       className="
         h-20
-        flex flex-col justify-between
+        flex flex-col
       "
     >
       <PageTitle>Reviews</PageTitle>

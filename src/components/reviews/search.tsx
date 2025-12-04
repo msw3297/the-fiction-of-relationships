@@ -32,7 +32,7 @@ export default function Search({ placeholder }: Props) {
         Search
       </label>
       <input
-        className="w-full border border-gray-500 rounded-sm"
+        className="w-full p-1 border-b border-(--highlight-text-color) focus:outline-none focus:ring-0 text-(--main-text-color) font-alegreya"
         placeholder={placeholder}
         onChange={(e) => {
           handleSearch(e.target.value);
