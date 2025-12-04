@@ -26,7 +26,6 @@ export default async function ReviewPage({ params }: Props) {
       "
     >
       <ReviewPageHeader
-        image={review.image}
         title={review.title}
         author={review.author}
         date={review._createdAt}

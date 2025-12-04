@@ -13,26 +13,19 @@ type Props = {
 
 export default function ReviewPageHeader({ title, author, date }: Props) {
   return (
-    <div
-      className="
-        flex flex-row
-      "
-    >
-      <div></div>
-      <div>
-        <Link
-          className="text-(--highlight-text-color) underline text-xs hover:text-(--main-text-color)"
-          href={"/reviews"}
-        >
-          {"<- Back To Reviews"}
-        </Link>
-        <div className="">
-          <ReviewPageTitle>{title}</ReviewPageTitle>
-          <ReviewPageAuthor>{author}</ReviewPageAuthor>
-        </div>
-        <DetailsText>{new Date(date).toLocaleDateString()}</DetailsText>
-        <LargeDivider />
+    <div className="flex flex-col gap-6">
+      <Link
+        className="text-(--highlight-text-color) underline text-xs hover:text-(--main-text-color)"
+        href={"/reviews"}
+      >
+        {"<- Back To Reviews"}
+      </Link>
+      <div className="">
+        <ReviewPageTitle>{title}</ReviewPageTitle>
+        <ReviewPageAuthor>{author}</ReviewPageAuthor>
       </div>
+      <DetailsText>{new Date(date).toLocaleDateString()}</DetailsText>
+      <LargeDivider />
     </div>
   );
 }

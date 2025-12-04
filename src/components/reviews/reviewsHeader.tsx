@@ -1,6 +1,5 @@
-import Filters from "./filters";
 import PageTitle from "../ui/pageTitle";
-import BodyText from "../ui/bodyText";
+import Search from "./search";
 
 export default function ReviewsHeader() {
   return (
@@ -11,7 +10,7 @@ export default function ReviewsHeader() {
       "
     >
       <PageTitle>Reviews</PageTitle>
-      <BodyText>Search</BodyText>
+      <Search placeholder="Search reviews..." />
     </div>
   );
 }
