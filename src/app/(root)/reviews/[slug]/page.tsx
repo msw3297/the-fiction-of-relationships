@@ -10,7 +10,7 @@ type Props = {
 };
 
 export default async function ReviewPage({ params }: Props) {
-  const { slug } = await params;
+  const { slug } = params;
 
   const review = await getReviewBySlug(slug);
 

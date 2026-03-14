@@ -29,5 +29,9 @@
     "eslint-config-next": "16.0.3",
     "tailwindcss": "^4",
     "typescript": "^5"
-  }
+  },
+	"overrides": {
+		"@actions/http-client": "^3.0.1",
+		"undici": "^6.0.0"
+	}
 }

@@ -6,20 +6,17 @@ export async function fetchReviewsPages(query: string, itemsPerPage: number) {
   try {
     const totalCount = groq`
       count(*[_type == "review" && (
-        title match $query ||
-        author match $query ||
-        content match $query
+        title match $searchPattern ||
+        author match $searchPattern ||
+        content match $searchPattern
       )])
     `;
 
     const searchParam = {
-      query: `*${query}`,
+      searchPattern: `*${query}*`,
     };
 
-    const count = await client.fetch<number, { query: string }>(
-      totalCount,
-      searchParam,
-    );
+    const count = await client.fetch<number>(totalCount, searchParam);
 
     const totalPages = Math.ceil(count / itemsPerPage);
     return totalPages;
@@ -39,12 +36,11 @@ export async function getFilteredReviews(
   try {
     const reviewsQuery = groq`
       *[_type == "review" && (
-        title match $query ||
-        author match $query ||
-        content match $query
+        title match $searchPattern ||
+        author match $searchPattern ||
+        content match $searchPattern
       )]
       | order(_createdAt desc)
-
       [${offset}...${offset + itemsPerPage}] {
         _id,
         _createdAt,
@@ -57,12 +53,9 @@ export async function getFilteredReviews(
       }
     `;
 
-    const searchParam = { query: `*${query}*` };
+    const searchParam = { searchPattern: `*${query}*` };
 
-    const reviews = await client.fetch<Review[], { query: string }>(
-      reviewsQuery,
-      searchParam,
-    );
+    const reviews = await client.fetch<Review[]>(reviewsQuery, searchParam);
 
     return reviews;
   } catch (err) {
@@ -76,7 +69,7 @@ export async function getRecentReviews(
 ): Promise<Review[]> {
   try {
     const reviews = await client.fetch<Review[]>(
-      groq`*[_type == "review] | order(_createdAt desc) [0...${numberOfReviews}] {
+      groq`*[_type == "review"] | order(_createdAt desc) [0...${numberOfReviews}] {
         _id,
         _createdAt,
         title,
@@ -102,7 +95,7 @@ export async function searchReviews(query: string): Promise<Review[]> {
 
   try {
     const searchResults: Review[] = await client.fetch(
-      groq`*[_type == "review" && (title match $query || author match $query || content match $query)]{
+      groq`*[_type == "review" && (title match $searchPattern || author match $searchPattern || content match $searchPattern)]{
         _id,
         _createdAt,
         title,
@@ -112,7 +105,7 @@ export async function searchReviews(query: string): Promise<Review[]> {
         content,
         attribution
       }`,
-      { query: `*${query}*` } as Record<string, any>,
+      { searchPattern: `*${query}*` },
     );
 
     return searchResults;

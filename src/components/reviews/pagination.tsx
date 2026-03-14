@@ -1,31 +1,14 @@
-"use client";
+import { Suspense } from "react";
+import PaginationClient from "./paginationClient";
 
-import { usePathname, useSearchParams } from "next/navigation";
-import PaginationArrow from "./paginationArrow";
-
-export default function Pagination(props: { totalPages: number }) {
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const currentPage = Number(searchParams.get("page")) || 1;
-
-  const createPageURL = (pageNumber: number | string) => {
-    const params = new URLSearchParams(searchParams);
-    params.set("page", pageNumber.toString());
-    return `${pathname}?${params.toString()}`;
-  };
-
+export default function Pagination({ totalPages }: { totalPages: number }) {
   return (
-    <div className="flex flex-row gap-6 justify-between">
-      <PaginationArrow
-        href={createPageURL(currentPage - 1)}
-        isDisabled={currentPage <= 1}
-        direction="left"
-      />
-      <PaginationArrow
-        href={createPageURL(currentPage + 1)}
-        isDisabled={currentPage >= props.totalPages}
-        direction="right"
-      />
-    </div>
+    <Suspense
+      fallback={
+        <div className="flex justify-center">Loading pagination...</div>
+      }
+    >
+      <PaginationClient totalPages={totalPages} />
+    </Suspense>
   );
 }

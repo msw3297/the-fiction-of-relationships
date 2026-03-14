@@ -1,4 +1,4 @@
-import type { Review } from "../../../../types/review";
+import type { Review } from "@/types/review";
 import { PortableText } from "@portabletext/react";
 import { portableTextComponents } from "./portableTextComponents";
 
