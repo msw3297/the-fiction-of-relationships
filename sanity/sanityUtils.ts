@@ -153,6 +153,8 @@ export async function getReviewBySlug(slug: string): Promise<Review | null> {
       { slug },
     );
 
+    console.log(slug);
+
     return review;
   } catch (err) {
     console.error("Sanity error fetching review by slug: ", err);
