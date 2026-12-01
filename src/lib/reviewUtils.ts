@@ -5,5 +5,5 @@ export function createBookCoverAltString(reviewData: Review): string {
 }
 
 export function createReviewDateString(reviewData: Review): string {
-  return new Date(reviewData._createdAt).toLocaleDateString();
+  return new Date(reviewData._createdAt).toLocaleDateString("en-GB");
 }
