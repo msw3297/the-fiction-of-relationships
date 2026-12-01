@@ -17,11 +17,11 @@ export default function NavLink({ href, label }: Props) {
       className={clsx(
         `
         font-alegreya
-        text-(--main-text-color)
+        text-(--highlight-text-color)
         hover:text-(--highlight-text-color)
         `,
         {
-          "text-[var(--highlight-text-color)]": pathname === href,
+          "text-(--main-text-color)": pathname === href,
         },
       )}
       href={href}

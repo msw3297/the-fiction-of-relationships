@@ -7,7 +7,7 @@ export default function Home() {
       flex flex-col gap-8
       "
     >
-      <Subtitle>What it's about...</Subtitle>
+      <Subtitle>What it&apos;s about...</Subtitle>
       <div className="
         flex flex-col justify-between gap-6
         "
@@ -35,5 +35,5 @@ export default function Home() {
         </BodyText>
       </div>
     </div>
-  ); 
+  );
 }
