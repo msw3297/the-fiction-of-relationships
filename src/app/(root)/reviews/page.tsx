@@ -4,6 +4,18 @@ import {
 } from "../../../../sanity/sanityUtils";
 import { Review } from "@/types/review";
 import ReviewsContainer from "@/components/reviews/reviewsContainer";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Book Reviews",
+  description: "Explore my book reviews, and thoughts on the books I've read",
+  openGraph: {
+    title: "Book reviews",
+    description: "Explore my book reviews, and thoughs on the books I've read",
+    type: "website",
+    url: "https://thefictionofrelationships.com/reviews"
+  },
+};
 
 export default async function Reviews(props: {
   searchParams?: Promise<{

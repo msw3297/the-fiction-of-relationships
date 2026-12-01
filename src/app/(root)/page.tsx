@@ -1,5 +1,17 @@
 import BodyText from "@/components/ui/bodyText";
 import Subtitle from "@/components/ui/pageTitle";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "About",
+  "description": "About The Fiction Of Relationships",
+  openGraph: {
+    title: "About",
+    description: "About The Fiction Of Relations",
+    type: "website",
+    url: "https://thefictionofrelationships.com/about",
+  }
+};
 
 export default function Home() {
   return (
