@@ -7,9 +7,10 @@ export default function PageTitle({children}: Props) {
     <h2 className="
       font-arimo
       text-3xl
-      text-(--main-text-color)
+      text-(--title-text-color)
+      pb-2
       "
-    >  
+    >
       {children}
     </h2>
   );

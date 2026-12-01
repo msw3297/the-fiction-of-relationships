@@ -4,11 +4,11 @@ type Props = {
 
 export default function ReviewCardTitle({children}: Props) {
   return (
-    <h3 
+    <h3
       className="
         font-arimo
         text-xl
-        text-(--main-text-color)
+        text-(--title-text-color)
       "
     >
       {children}

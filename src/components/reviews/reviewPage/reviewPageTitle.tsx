@@ -6,7 +6,7 @@ export default function ReviewPageTitle({children}: Props) {
   return (
     <h1 className="
         font-arimo
-        text-(--main-text-color)
+        text-(--title-text-color)
         text-4xl
       "
     >

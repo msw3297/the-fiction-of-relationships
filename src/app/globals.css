@@ -6,6 +6,7 @@
   --main-text-color: #666;
   --highlight-text-color: #999;
   --hover-text-color: #777;
+  --title-text-color: #26364A;
   --main-bg-color: white;
   --secondary-bg-color: #eeee;
 }
@@ -17,6 +18,7 @@
   --highlight-text-color: var(--highlight-text-color);
   --unselected-text-color: var(--highlight-text-color);
   --hover-text-color: var(--highlight-text-color);
+  --title-text-color: var(--title-text-color);
   --main-bg-color: var(--main-bg-color);
   --secondary-bg-color: var(--secondary-bg-color);
 }
