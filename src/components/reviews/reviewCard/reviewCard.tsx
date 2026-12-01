@@ -33,13 +33,15 @@ export default function ReviewCard({ reviewData }: Props) {
         shadow-2xs
       "
     >
-      <Image
-        src={reviewData.image}
-        alt={imageAlt}
-        width={100}
-        height={100}
-        className="object-cover rounded-sm border border-(--secondary-bg-color)"
-      />
+      {reviewData.image && (
+         <Image
+          src={reviewData.image}
+          alt={imageAlt}
+          width={100}
+          height={100}
+          className="object-cover rounded-sm border border-(--secondary-bg-color)"
+        />
+      )}
 
       <div
         className="

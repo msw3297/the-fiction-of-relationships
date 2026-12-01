@@ -1,36 +1,37 @@
-import ReviewsHeader from "@/components/reviews/reviewsHeader";
 import {
   fetchReviewsPages,
   getFilteredReviews,
 } from "../../../../sanity/sanityUtils";
 import { Review } from "@/types/review";
-import ReviewCards from "@/components/reviews/reviewCards";
-import LargeDivider from "@/components/ui/largeDivider";
-import Pagination from "@/components/reviews/pagination";
-
-const ITEMS_PER_PAGE = 6;
+import ReviewsContainer from "@/components/reviews/reviewsContainer";
 
 export default async function Reviews(props: {
   searchParams?: Promise<{
     query?: string;
     page?: string;
+    perPage?: string;
   }>;
 }) {
   const searchParams = await props.searchParams;
+
   const query = searchParams?.query || "";
   const currentPage = Number(searchParams?.page) || 1;
-  const totalPages = await fetchReviewsPages(query, 3);
+  const reviewsPerPage = Number(searchParams?.perPage) || 8;
 
-  let reviews: Review[] = [];
+  const totalPages = await fetchReviewsPages(query, reviewsPerPage);
 
-  reviews = await getFilteredReviews(query, currentPage, 3);
+  const reviews: Review[] = await getFilteredReviews(
+    query,
+    currentPage,
+    reviewsPerPage
+  );
 
   return (
-    <div className="flex flex-1 flex-col gap-4">
-      <ReviewsHeader />
-      <LargeDivider />
-      <ReviewCards reviews={reviews} />
-      <Pagination totalPages={totalPages} />
-    </div>
+    <ReviewsContainer
+      reviews={reviews}
+      totalPages={totalPages}
+      currentPage={currentPage}
+      reviewsPerPage={reviewsPerPage}
+    />
   );
 }
